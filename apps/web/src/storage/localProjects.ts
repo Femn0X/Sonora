@@ -1,28 +1,16 @@
-<<<<<<< HEAD
-import {
-  LocalDb,
-  type ProjectMeta,
-  type ProjectRecord,
-} from "./localDb";
-
-/**
- * Higher-level repository for browser-local projects.
- * Keeps project persistence separate from the IndexedDB implementation.
-=======
 import type { ProjectManifest } from "@sonora/schema";
-import { LocalDb, type ProjectMeta } from "./localDb";
+import { LocalDb, type ProjectMeta, type ProjectRecord } from "./localDb";
 
 /**
  * Repository for browser-local project manifests.
  *
  * LocalDb handles IndexedDB transactions.
  * This class handles ProjectManifest mapping and metadata.
->>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
  */
 export class LocalProjectRepository {
   constructor(private readonly db: LocalDb) {}
 
-<<<<<<< HEAD
+  // Keep the record-oriented API alongside the manifest helpers.
   async saveProject(record: ProjectRecord): Promise<void> {
     return this.db.putProject(record);
   }
@@ -37,7 +25,8 @@ export class LocalProjectRepository {
 
   async deleteProject(id: string): Promise<void> {
     return this.db.deleteProject(id);
-=======
+  }
+
   /**
    * Save a project manifest and update its listing metadata.
    */
@@ -87,6 +76,5 @@ export class LocalProjectRepository {
   async exists(projectId: string): Promise<boolean> {
     const record = await this.db.getProject(projectId);
     return record !== null;
->>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
   }
 }

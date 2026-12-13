@@ -126,10 +126,6 @@ export function PianoRollView({ clipId }: { clipId: string }) {
     const pitches = clip.notes.map((n) => n.pitch);
     const center = pitches.length ? (Math.min(...pitches) + Math.max(...pitches)) / 2 : 60;
     el.scrollTop = Math.max(0, pitchToRow(Math.round(center)) * KEY_HEIGHT - el.clientHeight / 2);
-<<<<<<< HEAD
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-=======
->>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
   }, [clipId]);
 
   // --- grid drawing ---------------------------------------------------------

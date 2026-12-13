@@ -1,8 +1,0 @@
-{
-<<<<<<< HEAD
-  "/page": "app/page.js",
-  "/daw/[projectId]/page": "app/daw/[projectId]/page.js"
-=======
-  "/page": "app/page.js"
->>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
-}

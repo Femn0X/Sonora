@@ -45,11 +45,7 @@ export function GestureSlider({ value, min, max, step = "any", defaultValue, lab
   };
 
   // If the slider unmounts mid-drag (e.g. its effect is removed), never leave a gesture open.
-<<<<<<< HEAD
-  useEffect(() => end, []); // eslint-disable-line react-hooks/exhaustive-deps
-=======
   useEffect(() => end, []);
->>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 
   return (
     <input

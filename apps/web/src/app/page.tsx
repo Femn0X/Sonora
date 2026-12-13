@@ -2,10 +2,7 @@
 
 import { useState } from "react";
 import { apiFetch, ApiError } from "../lib/api";
-<<<<<<< HEAD
 import { MySongs } from "../songs/MySongs";
-=======
->>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 
 /**
  * Home page. Adds a real "create project" flow (POST /api/v1/projects) so
@@ -69,11 +66,8 @@ export default function Home() {
       <a href="/daw/demo-project" style={{ color: "#7c5cff", display: "block", marginTop: 8 }}>
         Or open the local demo DAW workspace (not saved) →
       </a>
-<<<<<<< HEAD
 
       <MySongs />
-=======
->>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
     </main>
   );
 }
