@@ -1,15 +1,9 @@
 # API setup and troubleshooting
 
 ```bash
-<<<<<<< HEAD
-docker compose up -d                              # Postgres (and MinIO, not used yet)
-cd apps/api && cp .env.example .env               # then set DATABASE_URL to match docker-compose.yml
-pnpm --filter @sonora/api exec prisma migrate dev # create/upgrade tables
-=======
 pnpm db:up                                         # Start Postgres from docker-compose.yml
 cd apps/api && cp .env.example .env               # then set DATABASE_URL to match docker-compose.yml
 cd ../.. && pnpm db:migrate                       # create/upgrade tables
->>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 pnpm --filter @sonora/api db:seed                 # optional: creates the "demo" user (also created on demand in dev)
 pnpm --filter @sonora/api dev                     # API on :4000
 ```
