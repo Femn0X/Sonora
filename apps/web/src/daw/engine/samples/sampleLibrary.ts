@@ -76,6 +76,10 @@ export const browserDecoder: Decoder = (bytes) => {
 
 /** A friendly display name from a file name ("My Take 3.wav" -> "My Take 3"). */
 export function sampleDisplayName(fileName: string): string {
+<<<<<<< HEAD
+=======
+  // eslint-disable-next-line no-control-regex -- Strip non-printing characters from imported file names.
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
   const base = fileName.replace(/\.[a-z0-9]{1,5}$/i, "").replace(/[\u0000-\u001f]/g, "").trim();
   return (base || "Sample").slice(0, 60);
 }

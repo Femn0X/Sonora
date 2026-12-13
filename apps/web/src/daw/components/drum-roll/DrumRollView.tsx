@@ -99,7 +99,11 @@ export function DrumRollView({ clipId }: { clipId: string }) {
       ctx.strokeRect(LABEL_WIDTH + s * STEP_WIDTH + 1.5, row * ROW_HEIGHT + 1.5, STEP_WIDTH - 3, ROW_HEIGHT - 3);
       ctx.lineWidth = 1;
     }
+<<<<<<< HEAD
   }, [clip, steps, width, height, beatsPerBar, padNotes.length]); // eslint-disable-line react-hooks/exhaustive-deps
+=======
+  }, [clip, steps, width, height, beatsPerBar, padNotes.length]);
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 
   function cellAt(e: React.MouseEvent) {
     const rect = canvasRef.current!.getBoundingClientRect();

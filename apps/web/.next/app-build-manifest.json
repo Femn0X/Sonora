@@ -9,11 +9,14 @@
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/layout.js"
+<<<<<<< HEAD
     ],
     "/daw/[projectId]/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
       "static/chunks/app/daw/[projectId]/page.js"
+=======
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
     ]
   }
 }

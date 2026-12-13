@@ -5,7 +5,10 @@ import { ArrangementView } from "../../../daw/components/arrangement/Arrangement
 import { ClipEditor } from "../../../daw/components/ClipEditor";
 import { AddTrackMenu } from "../../../daw/components/AddTrackMenu";
 import { ExportButton } from "../../../daw/components/ExportButton";
+<<<<<<< HEAD
 import { SongMenu } from "../../../songs/SongMenu";
+=======
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 import { DemoBanner } from "../../../daw/components/DemoBanner";
 import { MixerPanel } from "../../../daw/components/mixer/MixerPanel";
 import { RemixButton } from "../../../daw/components/RemixButton";
@@ -192,7 +195,10 @@ export default function DawPage({ params }: { params: { projectId: string } }) {
         </label>
         <AddTrackMenu />
         <ExportButton />
+<<<<<<< HEAD
         <SongMenu currentProjectId={isDemo ? undefined : params.projectId} hasUnsavedChanges={isDirty} />
+=======
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 
         <label style={{ color: "#888", fontSize: 13 }}>
           Zoom

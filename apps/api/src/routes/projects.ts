@@ -4,7 +4,10 @@ import { randomUUID } from "node:crypto";
 import { prisma } from "../services/prisma";
 import { requireUser } from "../services/currentUser";
 import { forkProject, getProjectLineage, publishVersion } from "../services/lineage";
+<<<<<<< HEAD
 import { manifestSnapshotExists } from "../services/storage";
+=======
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 import { createBlankManifest } from "@sonora/schema";
 
 const createProjectSchema = z.object({
@@ -102,6 +105,7 @@ export async function projectRoutes(app: FastifyInstance) {
     return getProjectLineage(id);
   });
 
+<<<<<<< HEAD
   /**
    * The signed-in user's OWN songs, newest edit first: how you find something you saved and carry on working on it.
    * (The "/" feed below is the public discovery feed; new songs are private by default, so they never show up there.)
@@ -138,6 +142,8 @@ export async function projectRoutes(app: FastifyInstance) {
     return { projects, nextCursor: rows.length > limit ? page[page.length - 1].id : null };
   });
 
+=======
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
   // Public discovery feed (MVP: simplest possible — newest public projects)
   app.get("/", async (_req) => {
     const projects = await prisma.project.findMany({

@@ -7,14 +7,23 @@ afterEach(() => vi.useRealTimers());
 /** A scriptable stand-in for a browser Worker */
 function fakeEnv(opts: { workerThrows?: boolean } = {}) {
   const log = { created: 0, posted: [] as unknown[], terminated: 0, revoked: [] as string[], blobParts: [] as unknown[][] };
+<<<<<<< HEAD
   let instance: FakeWorker;
   class FakeWorker {
+=======
+  class FakeWorker {
+    static instance: FakeWorker;
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
     onmessage: ((e: unknown) => void) | null = null;
     onerror: ((e: unknown) => void) | null = null;
     constructor(public url: string) {
       if (opts.workerThrows) throw new Error("blocked by CSP");
       log.created++;
+<<<<<<< HEAD
       instance = this;
+=======
+      FakeWorker.instance = this;
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
     }
     postMessage(m: unknown) { log.posted.push(m); }
     terminate() { log.terminated++; }
@@ -25,7 +34,16 @@ function fakeEnv(opts: { workerThrows?: boolean } = {}) {
     Blob: FakeBlob as unknown as typeof Blob,
     URL: { createObjectURL: () => "blob:fake", revokeObjectURL: (u: string) => log.revoked.push(u) },
   } as TimerEnvironment;
+<<<<<<< HEAD
   return { env, log, worker: () => instance, tick: () => instance.onmessage?.({ data: "tick" }) };
+=======
+  return {
+    env,
+    log,
+    worker: () => FakeWorker.instance,
+    tick: () => FakeWorker.instance.onmessage?.({ data: "tick" }),
+  };
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 }
 
 describe("createTickTimer", () => {

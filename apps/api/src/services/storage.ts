@@ -17,8 +17,11 @@ import type { ProjectManifest } from "@sonora/schema";
 export interface StorageService {
   putJson(key: string, data: unknown): Promise<string /* url */>;
   getJson<T>(key: string): Promise<T>;
+<<<<<<< HEAD
   /** Whether an object exists, without reading it (used to tell the UI which saved songs can still be opened). */
   exists(key: string): Promise<boolean>;
+=======
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
   signUploadUrl(key: string, contentType: string): Promise<string>;
   signDownloadUrl(key: string): Promise<string>;
 }
@@ -37,10 +40,13 @@ export class InMemoryStorageService implements StorageService {
     return val as T;
   }
 
+<<<<<<< HEAD
   async exists(key: string): Promise<boolean> {
     return this.store.has(key);
   }
 
+=======
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
   async signUploadUrl(key: string): Promise<string> {
     return `mem://upload/${key}`;
   }
@@ -98,6 +104,7 @@ export class FileStorageService implements StorageService {
     }
   }
 
+<<<<<<< HEAD
   async exists(key: string): Promise<boolean> {
     try {
       await fs.access(this.pathFor(key));
@@ -107,6 +114,8 @@ export class FileStorageService implements StorageService {
     }
   }
 
+=======
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
   // Binary asset upload/download isn't implemented yet (assets route); these stay placeholders.
   async signUploadUrl(key: string): Promise<string> {
     return `fs://upload/${key}`;
@@ -139,10 +148,13 @@ export async function saveManifestSnapshot(
   return storage.putJson(manifestKey(projectId, versionId), manifest);
 }
 
+<<<<<<< HEAD
 export async function manifestSnapshotExists(projectId: string, versionId: string): Promise<boolean> {
   return storage.exists(manifestKey(projectId, versionId));
 }
 
+=======
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 export async function loadManifestSnapshot(
   projectId: string,
   versionId: string

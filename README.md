@@ -43,8 +43,14 @@ plugin bridge). These are next in the roadmap, in that order.
 
 ```bash
 pnpm install
+<<<<<<< HEAD
 docker compose up -d          # postgres, redis, minio
 pnpm --filter @sonora/api prisma migrate dev
 pnpm dev:api                  # http://localhost:4000
 pnpm dev:web                  # http://localhost:3000
+=======
+npm run db:up          # postgres, redis, minio
+npm run db:migrate
+npm run dev
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 ```

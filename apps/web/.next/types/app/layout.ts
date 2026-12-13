@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 // File: /home/lucawinecker/sonora/apps/web/src/app/layout.tsx
+=======
+// File: /workspaces/Sonora/apps/web/src/app/layout.tsx
+>>>>>>> 7bc842b99d69c172bf7a6ce62aec7e102965f038
 import * as entry from '../../../src/app/layout.js'
 import type { ResolvingMetadata, ResolvingViewport } from 'next/dist/lib/metadata/types/metadata-interface.js'
 
